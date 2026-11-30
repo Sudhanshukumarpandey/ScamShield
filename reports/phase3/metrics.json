@@ -1,0 +1,165 @@
+{
+  "dataset_sha256": {
+    "uci_sms": "5fecae87f10f7ddc2aa07c5f4d7d8c6cf74184c54c93c2c2bc596c6d12a94356",
+    "public_sms": "9bbf3188fdad81495d8e82825648b9b63b53fc86841a3d26c02629990b233cc3",
+    "india_collected": "d56d9ac38a37ef593a968eb7533093313e55cb59f38a89997e8b3a360686b561",
+    "challenge": "d56d9ac38a37ef593a968eb7533093313e55cb59f38a89997e8b3a360686b561"
+  },
+  "config": {
+    "ml_weight": 0.5,
+    "rules_weight": 0.5,
+    "rules_cap": 60,
+    "low_threshold": 32,
+    "high_threshold": 33,
+    "escalation_floors": [
+      {
+        "all_of": [
+          "credential_request",
+          "url_analysis"
+        ],
+        "require_url_warning": true,
+        "reason": "Credential language appeared alongside a link with a warning signal."
+      }
+    ],
+    "calibration": null
+  },
+  "validation_policy": {
+    "warning_recall": 0.9852941176470589,
+    "warning_recall_target": 0.9,
+    "cutoffs": {
+      "ML only": 66,
+      "Rules only": 4,
+      "Hybrid": 33
+    }
+  },
+  "model_sha256": "069d7c5f3ee29c3b3d56089c178d3d9be43dc3634206b651621d8c3687d015f6",
+  "external_challenge": true,
+  "rules_sha256": "84d7326952b259c7715756a34547f0e4cfa3e6fde53811003a08c734138ebac6",
+  "insufficient_information_policy": "Counted as no positive prediction for hybrid metrics.",
+  "calibration": {
+    "raw_brier": 0.002521375091986799,
+    "cross_fitted_sigmoid_brier": 0.003288714535510265,
+    "used_sigmoid": false
+  },
+  "hybrid_beats_both_on_challenge_f1": false,
+  "holdout_metrics": [
+    {
+      "split": "test",
+      "system": "ML only",
+      "cutoff": 66,
+      "precision": 1.0,
+      "recall": 0.9558823529411765,
+      "f1": 0.9774436090225563,
+      "pr_auc_average_precision": 0.9981773790597319,
+      "accuracy": 0.9963054187192119,
+      "tn": 744,
+      "fp": 0,
+      "fn": 3,
+      "tp": 65,
+      "insufficient_information": 0
+    },
+    {
+      "split": "test",
+      "system": "Rules only",
+      "cutoff": 4,
+      "precision": 0.9534883720930233,
+      "recall": 0.6029411764705882,
+      "f1": 0.7387387387387387,
+      "pr_auc_average_precision": 0.6106434585431235,
+      "accuracy": 0.9642857142857143,
+      "tn": 742,
+      "fp": 2,
+      "fn": 27,
+      "tp": 41,
+      "insufficient_information": 0
+    },
+    {
+      "split": "test",
+      "system": "Hybrid",
+      "cutoff": 33,
+      "precision": 1.0,
+      "recall": 0.9558823529411765,
+      "f1": 0.9774436090225563,
+      "pr_auc_average_precision": 0.9987572493786246,
+      "accuracy": 0.9963054187192119,
+      "tn": 744,
+      "fp": 0,
+      "fn": 3,
+      "tp": 65,
+      "insufficient_information": 0
+    },
+    {
+      "split": "challenge",
+      "system": "ML only",
+      "cutoff": 66,
+      "precision": 0.6545454545454545,
+      "recall": 0.6,
+      "f1": 0.6260869565217392,
+      "pr_auc_average_precision": 0.6937283197354838,
+      "accuracy": 0.6416666666666667,
+      "tn": 41,
+      "fp": 19,
+      "fn": 24,
+      "tp": 36,
+      "insufficient_information": 0
+    },
+    {
+      "split": "challenge",
+      "system": "Rules only",
+      "cutoff": 4,
+      "precision": 0.926829268292683,
+      "recall": 0.6333333333333333,
+      "f1": 0.7524752475247525,
+      "pr_auc_average_precision": 0.8166666666666668,
+      "accuracy": 0.7916666666666666,
+      "tn": 57,
+      "fp": 3,
+      "fn": 22,
+      "tp": 38,
+      "insufficient_information": 0
+    },
+    {
+      "split": "challenge",
+      "system": "Hybrid",
+      "cutoff": 33,
+      "precision": 0.6923076923076923,
+      "recall": 0.75,
+      "f1": 0.72,
+      "pr_auc_average_precision": 0.7988234588825414,
+      "accuracy": 0.7083333333333334,
+      "tn": 40,
+      "fp": 20,
+      "fn": 15,
+      "tp": 45,
+      "insufficient_information": 0
+    }
+  ],
+  "external_challenge_audit": {
+    "original_app": {
+      "cutoff": 65,
+      "precision": 0.875,
+      "recall": 0.11666666666666667,
+      "f1": 0.20588235294117646,
+      "pr_auc_average_precision": 0.7428440733810745,
+      "accuracy": 0.55,
+      "tn": 59,
+      "fp": 1,
+      "fn": 53,
+      "tp": 7
+    },
+    "near_match_cosine_cutoff": 0.85,
+    "near_match_count": 1,
+    "hybrid_without_near_matches": {
+      "cutoff": 33,
+      "precision": 0.6923076923076923,
+      "recall": 0.75,
+      "f1": 0.72,
+      "pr_auc_average_precision": 0.7988234588825414,
+      "accuracy": 0.7058823529411765,
+      "tn": 39,
+      "fp": 20,
+      "fn": 15,
+      "tp": 45
+    }
+  }
+}

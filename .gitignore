@@ -1,0 +1,37 @@
+# Virtual environment
+.venv/
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Environment and secrets
+.env
+.env.local
+
+# Logs
+*.log
+
+# Project specific
+models/*.pkl
+data/raw/*
+data/processed/*
+data/feedback.csv
+models/ml_pipeline.joblib
+models/metadata.json
+data/challenge/*.csv
+reports/phase3/errors.csv
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/processed/cleaned_messages.csv
+!models/.gitkeep
+
+.venv_mac/
+.DS_Store
+College_Submission/
+format/

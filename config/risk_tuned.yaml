@@ -1,0 +1,18 @@
+{
+  "ml_weight": 0.5,
+  "rules_weight": 0.5,
+  "rules_cap": 60,
+  "low_threshold": 32,
+  "high_threshold": 33,
+  "escalation_floors": [
+    {
+      "all_of": [
+        "credential_request",
+        "url_analysis"
+      ],
+      "require_url_warning": true,
+      "reason": "Credential language appeared alongside a link with a warning signal."
+    }
+  ],
+  "calibration": null
+}

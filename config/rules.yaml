@@ -1,0 +1,59 @@
+{
+  "categories": {
+    "urgency": {
+      "name": "Urgency / Pressure", "weight": 12, "cap": 24,
+      "explanation": "The message pressures the recipient to act quickly.",
+      "patterns": ["\\b(?:urgently|immediately|act now|last chance|final warning|within \\d+ (?:minutes?|hours?|days?)|expires? today)\\b"]
+    },
+    "payment_request": {
+      "name": "Payment Request", "weight": 16, "cap": 32,
+      "explanation": "The message requests a payment or mentions an upfront fee.",
+      "patterns": ["\\b(?:send money|transfer (?:money|funds|cash)|wire transfer|pay (?:now|a fine|a fee|the fee)|processing fee|payment required|registration fee|security deposit|pay me|crypto transfer)\\b"]
+    },
+    "credential_request": {
+      "name": "Credential / Identity Request", "weight": 22, "cap": 44,
+      "explanation": "The message asks the recipient to provide or verify sensitive information.",
+      "patterns": ["\\b(?:share|send|enter|provide|submit|give|reply with|verify|confirm|type)\\s+(?:(?:me|us|your|the|a|upi|current|new|banking)\\s+){0,4}(?:otps?|pins?|cvvs?|passwords?|credentials?|login details|bank details|card details|verification code|security code|one.time password)\\b", "\\b(?:update|complete|verify)\\s+(?:your\\s+)?kyc\\b"]
+    },
+    "threat_language": {
+      "name": "Threats / Coercion", "weight": 18, "cap": 36,
+      "explanation": "The message threatens loss of access, penalties, or legal action.",
+      "patterns": ["\\b(?:account|card|access|subscription)\\s+(?:will be|is|has been)\\s+(?:blocked|suspended|terminated|deactivated|restricted)\\b", "\\b(?:legal action|court summons|police case|arrest warrant|pay a fine|disconnect(?:ed|ion)? today)\\b"]
+    },
+    "impersonation": {
+      "name": "Authority Claim", "weight": 10, "cap": 20,
+      "explanation": "The message claims to represent a bank, government office, or support team.",
+      "patterns": ["\\b(?:(?:from|contacting you from)\\s+(?:the\\s+)?(?:bank|rbi|police|customs|tax department)|(?:rbi|police|bank) officer|official support desk)\\b"]
+    },
+    "financial_bait": {
+      "name": "Prize / Reward", "weight": 14, "cap": 28,
+      "explanation": "The message uses a prize, payout, or refund as a reason to act.",
+      "patterns": ["\\b(?:you(?: have|'ve)? won|claim\\s+(?:(?:your|the)\\s+)?(?:prize|reward|bonus|refund|cashback)|receive\\s+(?:your\\s+|a\\s+)?refund|guaranteed returns?|free cash|lottery winner)\\b"]
+    },
+    "job_loan_offer": {
+      "name": "Job / Loan Offer", "weight": 14, "cap": 28,
+      "explanation": "The offer promises unusually easy approval or guaranteed income.",
+      "patterns": ["\\b(?:guaranteed job|guaranteed income|instant loan|loan without checks|loan without documents|work from home and earn|earn daily from home)\\b"]
+    },
+    "contact_pressure": {
+      "name": "Contact Pressure", "weight": 10, "cap": 20,
+      "explanation": "The message directs the recipient to call or contact a specific number.",
+      "patterns": ["\\b(?:call|whatsapp|message|text)\\s+(?:(?:us|me)\\s+)?(?:now\\s+)?(?:on\\s+|at\\s+)?(?:this number|\\+?\\d[\\d ()-]{7,}\\d)"]
+    }
+  },
+  "negative_prefix": "\\b(?:never|do\\s+not|don['’]t|must\\s+not|should\\s+not|avoid|no\\s+need\\s+to)(?:\\s+(?:ever|please))?\\s*$",
+  "url": {
+    "pattern": "(?<![\\w@.])(?:https?://[^\\s<>]+|www\\.[^\\s<>]+|(?:[a-z0-9-]+\\.)+(?:com|net|org|xyz|info|click|top|online|fit|cc|co|me|biz|in|us|uk|de|support|work)\\b(?:/[^\\s<>]*)?)",
+    "cap": 30, "max_hyphens": 3, "max_host_labels": 4,
+    "weights": {"insecure": 4, "shortener": 10, "ip": 12, "userinfo": 12, "punycode": 12, "tld": 8, "complex_host": 6, "brand": 14, "invalid": 5},
+    "shorteners": ["bit.ly", "tinyurl.com", "t.co", "is.gd", "buff.ly", "ow.ly", "rebrand.ly", "tiny.cc"],
+    "risky_tlds": ["xyz", "info", "click", "top", "online", "fit", "cc", "work", "support"],
+    "brands": {"sbi": ["sbi.co.in", "bank.sbi"], "hdfc": ["hdfcbank.com"], "icici": ["icicibank.com"], "paytm": ["paytm.com"], "upi": ["npci.org.in", "upi.org.in"], "dhl": ["dhl.com"], "fedex": ["fedex.com"], "india-post": ["indiapost.gov.in"]}
+  },
+  "combinations": [
+    {"id": "credential_link", "all_of": ["credential_request", "url_analysis"], "bonus": 16, "reason": "A credential request accompanies a link with a structural warning."},
+    {"id": "payment_urgency", "all_of": ["payment_request", "urgency"], "bonus": 12, "reason": "The message pressures the recipient to pay quickly."},
+    {"id": "threat_link", "all_of": ["threat_language", "url_analysis"], "bonus": 12, "reason": "A threat is paired with a link that raised a warning."},
+    {"id": "credential_reward", "all_of": ["credential_request", "financial_bait"], "bonus": 30, "reason": "The message asks for sensitive information in exchange for a payout or refund."}
+  ]
+}

@@ -1,0 +1,537 @@
+{
+  "date_utc": "2026-11-24T06:24:58.847414+00:00",
+  "scikit_learn_version": "1.9.0",
+  "seed": 42,
+  "dataset_sha256": {
+    "uci_sms": "5fecae87f10f7ddc2aa07c5f4d7d8c6cf74184c54c93c2c2bc596c6d12a94356",
+    "public_sms": "9bbf3188fdad81495d8e82825648b9b63b53fc86841a3d26c02629990b233cc3",
+    "india_collected": "d56d9ac38a37ef593a968eb7533093313e55cb59f38a89997e8b3a360686b561",
+    "challenge": "d56d9ac38a37ef593a968eb7533093313e55cb59f38a89997e8b3a360686b561"
+  },
+  "external_challenge": true,
+  "split_sizes": {
+    "train": 3787,
+    "val": 811,
+    "test": 812,
+    "challenge": 120
+  },
+  "cross_validation": {
+    "models": {
+      "logistic_regression": {
+        "stemming": false,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 10.0,
+        "f1": 0.9712936890581532,
+        "pr_auc": 0.9941976005116077
+      },
+      "multinomial_naive_bayes": {
+        "f1": 0.9523326680968969,
+        "pr_auc": 0.990433275179275
+      },
+      "linear_svc": {
+        "f1": 0.9708344876660341,
+        "pr_auc": 0.9943103810637617
+      }
+    },
+    "logistic_grid": [
+      {
+        "stemming": false,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 1.0,
+        "f1": 0.9478234693839621,
+        "pr_auc": 0.9908535674386535
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 1.0,
+        "f1": 0.9492797230539562,
+        "pr_auc": 0.9908576428858324
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 1.0,
+        "f1": 0.9509105537526225,
+        "pr_auc": 0.9912499288209657
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 1.0,
+        "f1": 0.9478432961658403,
+        "pr_auc": 0.9906715825837675
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 10.0,
+        "f1": 0.9665942764847248,
+        "pr_auc": 0.993778348399295
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 10.0,
+        "f1": 0.9712936890581532,
+        "pr_auc": 0.9941976005116077
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 10.0,
+        "f1": 0.9681403247320924,
+        "pr_auc": 0.9936292361091474
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 10.0,
+        "f1": 0.9694801581200101,
+        "pr_auc": 0.9941608831558497
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 1.0,
+        "f1": 0.9383288487897351,
+        "pr_auc": 0.987864437493468
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 1.0,
+        "f1": 0.9446502382632695,
+        "pr_auc": 0.9881070752666525
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 1.0,
+        "f1": 0.9414922598048351,
+        "pr_auc": 0.987197665299888
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 1.0,
+        "f1": 0.9429485134748292,
+        "pr_auc": 0.9875999249307098
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 10.0,
+        "f1": 0.960317915238883,
+        "pr_auc": 0.9910363936304878
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 10.0,
+        "f1": 0.9667695281421087,
+        "pr_auc": 0.9916127947360028
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 10.0,
+        "f1": 0.9570359592363337,
+        "pr_auc": 0.9901315851444717
+      },
+      {
+        "stemming": false,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 10.0,
+        "f1": 0.9652447187432835,
+        "pr_auc": 0.9908764213455742
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 1.0,
+        "f1": 0.9449317943610653,
+        "pr_auc": 0.9910343348784458
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 1.0,
+        "f1": 0.9447649860155554,
+        "pr_auc": 0.9910948005427522
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 1.0,
+        "f1": 0.9434302726302362,
+        "pr_auc": 0.9912080247455428
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 1.0,
+        "f1": 0.9432413998351808,
+        "pr_auc": 0.9911383546985988
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 10.0,
+        "f1": 0.9661743729960431,
+        "pr_auc": 0.993357652752841
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 10.0,
+        "f1": 0.9661743729960431,
+        "pr_auc": 0.9934159325476841
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 10.0,
+        "f1": 0.9664108425567086,
+        "pr_auc": 0.9931807645197106
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": false,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 10.0,
+        "f1": 0.9664108425567086,
+        "pr_auc": 0.9938913649011676
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 1.0,
+        "f1": 0.9370721185425885,
+        "pr_auc": 0.9879946502133736
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 1.0,
+        "f1": 0.9434240959844956,
+        "pr_auc": 0.9885955711878358
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 1.0,
+        "f1": 0.9402308007301319,
+        "pr_auc": 0.9877302428411145
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 1.0,
+        "f1": 0.9418500466241868,
+        "pr_auc": 0.988083679852456
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 10.0,
+        "f1": 0.9618128011554841,
+        "pr_auc": 0.9904088290994576
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          4
+        ],
+        "C": 10.0,
+        "f1": 0.9630735978022447,
+        "pr_auc": 0.9908153549390338
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          1
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 10.0,
+        "f1": 0.9585607686351588,
+        "pr_auc": 0.9901264250932751
+      },
+      {
+        "stemming": true,
+        "remove_stopwords": true,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "character_ngram_range": [
+          3,
+          5
+        ],
+        "C": 10.0,
+        "f1": 0.9648348767617353,
+        "pr_auc": 0.990408355583441
+      }
+    ]
+  },
+  "selected_classifier": "logistic_regression",
+  "selection_rationale": "Logistic Regression retains probability output and readable feature coefficients.",
+  "challenge_f1": {
+    "phase_1": 0.5420560747663551,
+    "phase_2": 0.7014925373134329
+  },
+  "baseline_rows_excluded_for_overlap": 0,
+  "challenge_acceptance_passed": true,
+  "test_metrics": null,
+  "model_sha256": "069d7c5f3ee29c3b3d56089c178d3d9be43dc3634206b651621d8c3687d015f6"
+}
